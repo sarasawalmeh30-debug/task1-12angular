@@ -1,0 +1,22 @@
+<div style="border: 1px solid black; text-align: center;">
+<h2>Product Details</h2>
+@if (product) {
+<div>
+  <h3>{{ product.name }}</h3>
+  @if (product.image) {
+    <img [src]="product.image" [alt]="product.name" width="160">
+  } @else {
+    <p>No image available.</p>
+  }
+  <p>ID: {{ product.id }}</p>
+  <p>Description: {{ product.description }}</p>
+  <p>Price: {{ product.price }} JOD</p>
+  <p>Category: {{ product.category }}</p>
+  <p>Availability: {{ product.isAvailable ? 'In stock' : 'Out of stock' }}</p>
+  <p>Discount: {{ product.discount }}%</p>
+</div>
+}@else{
+  <p>Product Not Found!</p>
+}
+<a routerLink="/products">Back to products</a>
+</div>

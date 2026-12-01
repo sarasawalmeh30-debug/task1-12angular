@@ -1,0 +1,23 @@
+<section class="overview" >
+  <h2 id="overview-heading">ELECTROSHOP OVERVIEW</h2>
+  <p>
+    <span>{{ productCount }}</span> Total Products
+    <span > | </span>
+    <span>{{ availableProductCount }}</span> Available Products
+  </p>
+</section>
+
+<section style="text-align: center;">
+  <h1 >Featured Products</h1>
+  <div>
+    @for (product of featuredProducts; track product.id) {
+      <div style="border: 1px solid black ;">
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.price }} JOD</p>
+        <a [routerLink]="['/details', product.id]">View Details</a>
+      </div>
+    }
+  </div>
+  <a routerLink="/products">Products</a>
+</section>
+<a routerLink="/add-product">Add item</a>

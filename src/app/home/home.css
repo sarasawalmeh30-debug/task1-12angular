@@ -1,0 +1,16 @@
+.overview {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid #ccd5df;
+  background: #f4f7fa;
+  text-align: center;
+}
+
+.overview h2,
+.overview p {
+  margin: 0;
+}
+
+.overview p {
+  margin-top: 0.5rem;
+}

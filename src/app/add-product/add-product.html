@@ -1,0 +1,35 @@
+<h1>Add Product</h1>
+
+<form [formGroup]="form" (ngSubmit)="addProduct()">
+  <label for="product-name">Product Name</label>
+  <input id="product-name" type="text" formControlName="name" required>
+
+  <label for="product-description">Description</label>
+  <textarea id="product-description" formControlName="description" rows="3" required></textarea>
+
+  <label for="product-price">Price (JOD)</label>
+  <input id="product-price" type="number" formControlName="price" min="0" step="0.01" required>
+
+  <label for="product-category">Category</label>
+  <input id="product-category" type="text" formControlName="category" required>
+
+  <label for="product-image">Image URL</label>
+  <input id="product-image" type="url" formControlName="image" required>
+  @if (form.controls.image.touched && form.controls.image.invalid) {
+    <p>Enter an image URL starting with http:// or https://.</p>
+  }
+
+  <label>
+    <input type="checkbox" formControlName="isAvailable">
+    Available
+  </label>
+
+  <label for="product-discount">Discount (%)</label>
+  <input id="product-discount" type="number" formControlName="discount" min="0" max="100" step="0.01" required>
+
+  @if (form.touched && form.invalid) {
+    <p role="status">Complete the required fields. Price must be zero or higher, and discount must be between 0 and 100.</p>
+  }
+
+  <button type="submit">Add Product</button>
+</form>
